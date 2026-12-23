@@ -25,7 +25,7 @@ Editar `assets/js/config.js`:
 window.PYMEACTIVA_CONFIG = {
   whatsapp: "51999888777", // número real de atención, sin + ni espacios
   email: "johanerson@gmail.com",
-  formEndpoint: "https://formsubmit.co/ajax/johanerson@gmail.com",
+  formEndpoint: "https://formsubmit.co/johanerson@gmail.com",
   // ...
 };
 ```

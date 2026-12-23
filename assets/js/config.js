@@ -9,7 +9,7 @@ window.PYMEACTIVA_CONFIG = {
   brand: "PymeActiva",
   whatsapp: "",
   email: "johanerson@gmail.com",
-  formEndpoint: "https://formsubmit.co/ajax/johanerson@gmail.com",
+  formEndpoint: "https://formsubmit.co/johanerson@gmail.com",
   formSubject: "Nuevo lead PymeActiva — Landing Matrícula Enero",
   demoUrl: "demo/academia-ritmo/",
   priceSetup: 690,

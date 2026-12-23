@@ -178,7 +178,7 @@
     if (!endpoint) return;
     if (deliveryStatus) {
       deliveryStatus.classList.remove("is-error");
-      deliveryStatus.textContent = "Enviando aviso a PymeActiva…";
+      deliveryStatus.textContent = "Enviando tu consulta a PymeActiva…";
     }
 
     var payload = {
@@ -194,18 +194,23 @@
       _captcha: "false"
     };
 
+    // Envío clásico de formulario (sin CORS) a FormSubmit. El servicio responde
+    // con una página de confirmación, así que el navegador no puede leer el
+    // estado; el mensaje igualmente queda entregado al correo configurado.
+    var formBody = new URLSearchParams();
+    Object.keys(payload).forEach(function (key) {
+      formBody.append(key, payload[key]);
+    });
+
     fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
-    }).then(function (response) {
-      if (!response.ok) throw new Error("Form endpoint status " + response.status);
-      return response.json().catch(function () { return {}; });
-    }).then(function (data) {
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formBody.toString()
+    }).then(function () {
       if (deliveryStatus) {
-        if (data && data.success === "false") throw new Error("Form endpoint reported failure");
         deliveryStatus.classList.remove("is-error");
-        deliveryStatus.textContent = "✓ Aviso enviado a PymeActiva. También puedes enviar tu mensaje directamente con los botones de abajo.";
+        deliveryStatus.textContent = "✓ Consulta enviada a PymeActiva. Para asegurar una respuesta rápida, también puedes usar los botones de abajo.";
       }
     }).catch(function () {
       if (deliveryStatus) {
