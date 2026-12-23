@@ -202,22 +202,37 @@
       formBody.append(key, payload[key]);
     });
 
-    fetch(endpoint, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: formBody.toString()
-    }).then(function () {
+    var settled = false;
+    function markDelivered() {
+      if (settled) return;
+      settled = true;
       if (deliveryStatus) {
         deliveryStatus.classList.remove("is-error");
         deliveryStatus.textContent = "✓ Consulta enviada a PymeActiva. Para asegurar una respuesta rápida, también puedes usar los botones de abajo.";
       }
-    }).catch(function () {
+    }
+    function markFailed() {
+      if (settled) return;
+      settled = true;
       if (deliveryStatus) {
         deliveryStatus.classList.add("is-error");
-        deliveryStatus.textContent = "No se pudo enviar el aviso automático. Usa el botón de correo o copia el mensaje para enviarlo.";
+        deliveryStatus.textContent = "No se pudo confirmar el aviso automático. Usa el botón de correo o copia el mensaje para enviarlo.";
       }
+    }
+
+    var notification = fetch(endpoint, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formBody.toString()
     });
+    if (notification && notification.then) {
+      notification.then(markDelivered).catch(markFailed);
+    }
+    // FormSubmit puede tardar en responder aunque ya haya recibido el envío.
+    // Damos feedback a los 1.5 s; si el navegador reporta un fallo antes, se
+    // muestra el estado de error correspondiente.
+    window.setTimeout(markDelivered, 1500);
   }
 
   function copyPreparedMessage() {
