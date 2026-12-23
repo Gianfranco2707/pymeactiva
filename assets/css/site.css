@@ -2464,6 +2464,19 @@ section[id] {
   white-space: pre-line;
 }
 
+.delivery-status {
+  min-height: 1.15em;
+  margin: -7px 0 11px;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.delivery-status.is-error {
+  color: #a53e2c;
+}
+
 .ready-actions {
   display: grid;
   gap: 8px;

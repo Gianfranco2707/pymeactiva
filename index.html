@@ -571,13 +571,14 @@
           </div>
           <p class="form-error" id="contact-error" role="alert"></p>
           <button class="btn btn-dark btn-large btn-full" type="submit">Preparar mi mensaje <span aria-hidden="true">→</span></button>
-          <p class="form-fine">No guardamos tus datos en este sitio. El botón prepara un mensaje para que lo envíes directamente. Al continuar aceptas que usemos tus datos solo para responderte.</p>
+          <p class="form-fine">No guardamos tus datos en este sitio. Usamos un servicio externo de formularios (FormSubmit) solo para hacernos llegar tu consulta. Al continuar aceptas que usemos tus datos únicamente para responderte.</p>
         </form>
       </div>
       <div class="modal-ready-view" hidden>
         <span class="ready-check" aria-hidden="true">✓</span>
         <h3>Tu mensaje está listo.</h3>
         <p class="modal-intro" id="ready-instruction">Copia el mensaje y envíalo por WhatsApp al número que te compartió esta página. Si prefieres, escríbenos por correo.</p>
+        <p class="delivery-status" id="delivery-status" role="status"></p>
         <div class="ready-message" id="ready-message" tabindex="0" aria-label="Mensaje preparado"></div>
         <div class="ready-actions">
           <button class="btn btn-dark btn-large btn-full" type="button" id="copy-message">Copiar mensaje</button>
@@ -586,7 +587,7 @@
         </div>
         <p class="copy-status" id="copy-status" role="status"></p>
         <button class="text-btn modal-edit" type="button" id="edit-message"><span aria-hidden="true">←</span> Editar mis datos</button>
-        <p class="form-fine">Este sitio no almacena tu mensaje. Si copias y envías por WhatsApp o correo, la conversación queda en ese canal.</p>
+        <p class="form-fine">Este sitio no almacena tu mensaje. Usamos FormSubmit para avisarnos de tu consulta; si copias y envías por WhatsApp o correo, la conversación queda en ese canal.</p>
       </div>
     </div>
   </div>

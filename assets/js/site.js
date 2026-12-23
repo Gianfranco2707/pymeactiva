@@ -13,6 +13,7 @@
   var errorEl = document.getElementById("contact-error");
   var readyMessage = document.getElementById("ready-message");
   var readyInstruction = document.getElementById("ready-instruction");
+  var deliveryStatus = document.getElementById("delivery-status");
   var waLink = document.getElementById("ready-wa-link");
   var mailLink = document.getElementById("ready-mail-link");
   var copyBtn = document.getElementById("copy-message");
@@ -169,6 +170,49 @@
     formView.hidden = true;
     readyView.hidden = false;
     if (copyBtn) copyBtn.focus({ preventScroll: true });
+    sendLeadNotification();
+  }
+
+  function sendLeadNotification() {
+    var endpoint = String(config.formEndpoint || "").trim();
+    if (!endpoint) return;
+    if (deliveryStatus) {
+      deliveryStatus.classList.remove("is-error");
+      deliveryStatus.textContent = "Enviando aviso a PymeActiva…";
+    }
+
+    var payload = {
+      name: document.getElementById("contact-name").value.trim(),
+      academia: document.getElementById("contact-academy").value.trim(),
+      whatsapp: document.getElementById("contact-phone").value.trim(),
+      ciudad: document.getElementById("contact-city").value.trim(),
+      interes: document.getElementById("contact-interest").value,
+      matricula: document.getElementById("contact-timing").value,
+      mensaje: document.getElementById("contact-message").value.trim(),
+      _subject: config.formSubject || "Nuevo lead PymeActiva",
+      _template: "table",
+      _captcha: "false"
+    };
+
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (response) {
+      if (!response.ok) throw new Error("Form endpoint status " + response.status);
+      return response.json().catch(function () { return {}; });
+    }).then(function (data) {
+      if (deliveryStatus) {
+        if (data && data.success === "false") throw new Error("Form endpoint reported failure");
+        deliveryStatus.classList.remove("is-error");
+        deliveryStatus.textContent = "✓ Aviso enviado a PymeActiva. También puedes enviar tu mensaje directamente con los botones de abajo.";
+      }
+    }).catch(function () {
+      if (deliveryStatus) {
+        deliveryStatus.classList.add("is-error");
+        deliveryStatus.textContent = "No se pudo enviar el aviso automático. Usa el botón de correo o copia el mensaje para enviarlo.";
+      }
+    });
   }
 
   function copyPreparedMessage() {

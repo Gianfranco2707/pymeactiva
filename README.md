@@ -7,7 +7,7 @@ Sitio comercial y demo de **PymeActiva**, un servicio de landings de matrícula 
 - `index.html`: página de venta del servicio **Landing Matrícula Enero** (S/ 690 + IGV).
 - `demo/academia-ritmo/`: demo funcional de una landing de academia (marca y datos ficticios).
 - Flujo de consulta de la demo: disciplina → edad → horario → nombre → vista previa del mensaje de WhatsApp.
-- Formulario de contacto del sitio: prepara un mensaje; no almacena datos ni requiere backend.
+- Formulario de contacto del sitio: prepara un mensaje y envía un aviso a `johanerson@gmail.com` mediante FormSubmit; no tiene backend propio.
 
 ## Ver en local
 
@@ -24,7 +24,8 @@ Editar `assets/js/config.js`:
 ```js
 window.PYMEACTIVA_CONFIG = {
   whatsapp: "51999888777", // número real de atención, sin + ni espacios
-  email: "contacto@ejemplo.com",
+  email: "johanerson@gmail.com",
+  formEndpoint: "https://formsubmit.co/ajax/johanerson@gmail.com",
   // ...
 };
 ```
@@ -38,7 +39,7 @@ El sitio es estático y se publica con GitHub Pages desde la rama `main`, carpet
 ## Datos y privacidad
 
 - La demo no envía mensajes reales ni guarda datos.
-- El formulario del sitio no tiene backend: solo construye un texto en el navegador.
+- El formulario del sitio no tiene backend propio: construye un texto en el navegador y, si se envía, reenvía la consulta por FormSubmit al correo configurado. FormSubmit es un servicio de terceros.
 - Las marcas, precios, horarios y testimonios de la demo son ficticios y se identifican como tales.
 - Las fotografías de la demo provienen de Unsplash y se usan como imágenes de ejemplo.
 
